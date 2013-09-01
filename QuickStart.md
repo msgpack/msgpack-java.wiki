@@ -131,7 +131,7 @@ public class Main2 {
  
 ### Various types of values serialization/deserialization
  
-```Packer```/Unpacker``` allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, ```String``` objects, ```byte[]``` objects, ```ByteBuffer``` objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
+The classes ```Packer```/Unpacker``` allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, ```String``` objects, ```byte[]``` objects, ```ByteBuffer``` objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
  
 ```
 import java.io.ByteArrayInputStream;
