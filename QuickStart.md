@@ -4,7 +4,7 @@ MessagePack for Java is one implementation of MessagePack libraries in pure Java
  
 ## API Reference
  
-* Under construction, but [old javadoc(0.6.1)](http://msgpack.org/javadoc/current/) is avairable now.
+* Under construction, but [old javadoc(0.6.1)](http://msgpack.org/javadoc/current/) is available now.
  
 ## Install
  
@@ -34,13 +34,13 @@ $ git clone git@github.com:msgpack/msgpack-java.git
 $ cd msgpack-java
 $ mvn package
  
-Then you'll get the msgpack jar file in msgpack-java/target directory. &nbsp;
+Then you'll get the msgpack jar file in msgpack-java/target directory.
  
-# QuickStart
+
  
 ## Make a messagepackable class
  
-@Message enables you to serialize "public" fields in objects of your own classes like this. &nbsp;
+@Message enables you to serialize "public" fields in objects of your own classes like this.
  
 ```
 import org.msgpack.MessagePack;
