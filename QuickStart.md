@@ -28,22 +28,24 @@ MessagePack for Java is released on Maven central repository. You can configure 
 </dependencies>
 ```
  
-Replace $\{msgpack.version\} with the current version of MessagePack for Java, which you can find on [http://repo1.maven.org/maven2/org/msgpack/msgpack/|http://repo1.maven.org/maven2/org/msgpack/msgpack/].
+Replace $\{msgpack.version\} with the current version of MessagePack for Java, which you can find on [the maven central repository](http://repo1.maven.org/maven2/org/msgpack/msgpack/).
  
 ### Install from git repository
  
 You can get latest source code using git. 
- 
+
+```
 $ git clone git@github.com:msgpack/msgpack-java.git
 $ cd msgpack-java
 $ mvn package
+```
  
 Then you'll get the msgpack jar file in msgpack-java/target directory.
  
-
 ## Make a messagepackable class
  
-```@Message``` enables you to serialize "public" fields in objects of your own classes like this.
+
+The annotation ```@Message``` enables you to serialize "public" fields in objects of your own classes like this.
  
 ```
 import org.msgpack.MessagePack;
@@ -71,7 +73,7 @@ public class Main1 {
 }
 ```
  
-If you want to serialize multiple objects sequentially, you can use Packer and Unpacker objects. This is because MessagePack.write(Object) and read(byte\[\]) method invocations create Packer and Unpacker objects every times. To use Packer and Unpacker objects, call createPacker(OutputStream) and createUnpacker(InputStream). 
+If you want to serialize multiple objects sequentially, you can use Packer and Unpacker objects. This is because ```MessagePack.write(Object)``` and ```read(byte[])``` method invocations create Packer and Unpacker objects every times. To use Packer and Unpacker objects, call ```createPacker(OutputStream)``` and ```createUnpacker(InputStream)```. 
  
 ```
 import java.io.ByteArrayInputStream;
@@ -125,7 +127,7 @@ public class Main2 {
  
 ## Various types of values serialization/deserialization
  
-Packer/Unpacker allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, String objects, byte\[\] objects, ByteBuffer objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
+Packer/Unpacker allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, String objects, byte[] objects, ByteBuffer objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
  
 ```
 import java.io.ByteArrayInputStream;
@@ -199,11 +201,11 @@ public class Main3 {
 }
 ```
  
-```Packer#write()``` methods allow serializing various types of data. 
+The methods ```Packer#write()``` allow serializing various types of data. 
  
-Unpacker provides deserialization methods for deserializing binary to primitive values.  For example, if you want to deserialize binary to value of boolean (or int) type, you can use readBoolean (or readInt) method in Unpacker. 
+Unpacker provides deserialization methods for deserializing binary to primitive values.  For example, if you want to deserialize binary to value of ```boolean``` (or ```int```) type, you can use ```readBoolean``` (or ```readInt```) method in Unpacker. 
  
-Unpacker also provides read methods for reference values. Its methods allow deserializing binary to values of references which types you specified as parameters.  For example, if you want to deserialize binary to String (or byte\[\]) object, you have to describe a call of ```read(String.class)``` (or ```read(byte\[\].class)```) method. 
+Unpacker also provides read methods for reference values. Its methods allow deserializing binary to values of references which types you specified as parameters.  For example, if you want to deserialize binary to ```String``` (or ```byte[]```) object, you have to describe a call of ```read(String.class)``` (or ```read(byte[].class)```) method. 
  
 ## List, Map objects serialization/deserialization
  
