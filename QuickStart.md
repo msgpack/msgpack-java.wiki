@@ -1,16 +1,20 @@
 # Overview
  
-MessagePack for Java is one implementation of MessagePack libraries in pure Java. See [jvm-serializers](https://github.com/eishay/jvm-serializers/wiki), which is one of well-known benchmarks for comparing Java libraries of data serialization.
+MessagePack for Java is one implementation of [MessagePack](http://msgpack.org/) libraries in pure Java.  It lets you exchange data among multiple languages like JSON but it's faster and smaller.
+
+You may be interested in how msgpack-java is faster than the other libraries.
+To know this, please see [jvm-serializers](https://github.com/eishay/jvm-serializers/wiki), which is one of well-known benchmarks for comparing Java libraries of data serialization.
  
 ## API Reference
  
-* Under construction, but [old javadoc(0.6.1)](http://msgpack.org/javadoc/current/) is available now.
+* Under construction.
+ * [old javadoc(0.6.1)](http://msgpack.org/javadoc/current/) is only available now.
  
 ## Install
  
 ### Install from Maven2 repository
  
-MessagePack for Java is released on Maven central repository. &nbsp;You can configure your pom.xml&nbsp;as follows to use it:
+MessagePack for Java is released on Maven central repository. You can configure your pom.xml&nbsp;as follows to use it:
  
 ```
 <dependencies>
@@ -28,7 +32,7 @@ Replace $\{msgpack.version\} with the current version of MessagePack for Java, w
  
 ### Install from git repository
  
-You can get latest source code using git. &nbsp;
+You can get latest source code using git. 
  
 $ git clone git@github.com:msgpack/msgpack-java.git
 $ cd msgpack-java
@@ -37,10 +41,9 @@ $ mvn package
 Then you'll get the msgpack jar file in msgpack-java/target directory.
  
 
- 
 ## Make a messagepackable class
  
-@Message enables you to serialize "public" fields in objects of your own classes like this.
+```@Message``` enables you to serialize "public" fields in objects of your own classes like this.
  
 ```
 import org.msgpack.MessagePack;
@@ -68,7 +71,7 @@ public class Main1 {
 }
 ```
  
-If you want to serialize multiple objects sequentially, you can use Packer and Unpacker objects. &nbsp;This is because MessagePack.write(Object) and read(byte\[\]) method invocations create Packer and Unpacker objects every times. &nbsp;To use Packer and Unpacker objects, call createPacker(OutputStream) and createUnpacker(InputStream). &nbsp;
+If you want to serialize multiple objects sequentially, you can use Packer and Unpacker objects. This is because MessagePack.write(Object) and read(byte\[\]) method invocations create Packer and Unpacker objects every times. To use Packer and Unpacker objects, call createPacker(OutputStream) and createUnpacker(InputStream). 
  
 ```
 import java.io.ByteArrayInputStream;
@@ -122,7 +125,7 @@ public class Main2 {
  
 ## Various types of values serialization/deserialization
  
-Packer/Unpacker allows serializing/deserializing values of various types as follows. &nbsp;They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, String objects, byte\[\] objects, ByteBuffer objects and so on. &nbsp;As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by @Message. &nbsp;
+Packer/Unpacker allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, String objects, byte\[\] objects, ByteBuffer objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
  
 ```
 import java.io.ByteArrayInputStream;
@@ -196,21 +199,21 @@ public class Main3 {
 }
 ```
  
-write methods provided by Packer allows serializing various types of data. &nbsp;
+```Packer#write()``` methods allow serializing various types of data. 
  
-Unpacker provides deserialization methods for deserializing binary to primitive values. &nbsp; For example, if you want to deserialize binary to value of boolean (or int) type, you can use readBoolean (or readInt) method in Unpacker. &nbsp;
+Unpacker provides deserialization methods for deserializing binary to primitive values.  For example, if you want to deserialize binary to value of boolean (or int) type, you can use readBoolean (or readInt) method in Unpacker. 
  
-Unpacker also provides read methods for reference values. &nbsp;Its methods allow deserializing binary to values of references which types you specified as parameters. &nbsp; For example, if you want to deserialize binary to String (or byte\[\]) object, you have to describe a call of read(String.class) (or read(byte\[\].class)) method. &nbsp;
+Unpacker also provides read methods for reference values. Its methods allow deserializing binary to values of references which types you specified as parameters.  For example, if you want to deserialize binary to String (or byte\[\]) object, you have to describe a call of ```read(String.class)``` (or ```read(byte\[\].class)```) method. 
  
 ## List, Map objects serialization/deserialization
  
-To serialize generic container objects like List and Map objects, you can use Template.  Template objects are pairs of serializer and deserializer. &nbsp; For example, to serialize a List object that has Integer objects as elements, you create the Template object by the following way. &nbsp;
+To serialize generic container objects like List and Map objects, you can use Template.  Template objects are pairs of serializer and deserializer.  For example, to serialize a List object that has Integer objects as elements, you create the Template object by the following way. 
  
 ```
 Template listTmpl = Templates.tList(Templates.TInteger);
 ```
  
-tList, TInteger are static method and field in Templates. &nbsp;A simple example of List and Map objects is shown in the following. &nbsp;
+tList, TInteger are static method and field in Templates. A simple example of List and Map objects is shown in the following. 
  
 ```
 import java.io.ByteArrayInputStream;
@@ -272,18 +275,18 @@ public class Main4 {
  
 ## Without annotations
  
-If you cannot append @Message to classes representing objects that you want to serialize, register method enables you to serialize the objects of the classes. &nbsp;
+If you cannot append ```@Message``` to classes representing objects that you want to serialize, register method enables you to serialize the objects of the classes. 
  
 ```
 MessagePack msgpack = new MessagePack();
 msgpack.register(MyMessage2.class);
 ```
  
-For example, if MyMessage2 class is included in external library, you cannot easily modify the class declaration and append @Message to it. &nbsp; register method allows to generate a pair of serializer and deserializer for MyMessage2 class automatically. &nbsp; You can serialize objects of MyMessage2 class after executing the method. &nbsp;
+For example, if MyMessage2 class is included in external library, you cannot easily modify the class declaration and append ```@Message``` to it.  register method allows to generate a pair of serializer and deserializer for MyMessage2 class automatically.  You can serialize objects of MyMessage2 class after executing the method. 
  
 ## Optional fields
  
-You can add new fields maintaining the compatibility. &nbsp;Use the @Optional in the new fields.
+You can add new fields maintaining the compatibility. Use the @Optional in the new fields.
  
 ```
 @Message
@@ -297,11 +300,11 @@ public static class MyMessage {
 }
 ```
  
-If you try to deserialize the old version data, optional fields will be ignored. &nbsp;
+If you try to deserialize the old version data, optional fields will be ignored. 
  
 ## Dynamic typing
  
-As Java is a static typing language, the MessagePack has achieved dynamic typing with Value. &nbsp;Value has methods that checks its own type (isIntegerType(), isArrayType(), etc ...) and also converts to its own type (asStringValue(), convert(Template)). &nbsp;
+As Java is a static typing language, MessagePack has achieved dynamic typing with Value. Value has methods that checks its own type (```isIntegerType()```, ```isArrayType()```, etc ...) and also converts to its own type (```asStringValue()```, ```convert(Template)```). 
  
 ```
 import java.util.*;
