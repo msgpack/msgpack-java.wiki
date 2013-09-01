@@ -1,16 +1,21 @@
-# Overview
- 
-MessagePack for Java is one implementation of [MessagePack](http://msgpack.org/) libraries in pure Java.  It lets you exchange data among multiple languages like JSON but it's faster and smaller.
+# QuickStart
 
-You may be interested in how msgpack-java is faster than the other libraries.
-To know this, please see [jvm-serializers](https://github.com/eishay/jvm-serializers/wiki), which is one of well-known benchmarks for comparing Java libraries of data serialization.
- 
-## API Reference
- 
-* Under construction.
- * [old javadoc(0.6.1)](http://msgpack.org/javadoc/current/) is only available now.
- 
+* Intall
+ * Install from Maven2 repository
+ * Install from git repository
+* How to use
+ * Make a message-packable class
+ * Serialization without annotations
+ * Optional fields
+ * Dynamic typing
+* More docs
+ * API Reference
+
+This tutorial provides a quick introduction to using msgpack-java. We will first introduce the installation of msgpack-java, then show how to serialize/deserizalize objects as msgpack objects.
+
 ## Install
+
+You can install msgpack-java in two way - downloading with maven or building jar.
  
 ### Install from Maven2 repository
  
@@ -28,24 +33,24 @@ MessagePack for Java is released on Maven central repository. You can configure 
 </dependencies>
 ```
  
-Replace $\{msgpack.version\} with the current version of MessagePack for Java, which you can find on [the maven central repository](http://repo1.maven.org/maven2/org/msgpack/msgpack/).
+Replace $\{msgpack.version\} with the current version of MessagePack for Java, which you can find on [http://repo1.maven.org/maven2/org/msgpack/msgpack/|http://repo1.maven.org/maven2/org/msgpack/msgpack/].
  
 ### Install from git repository
  
 You can get latest source code using git. 
-
-```
+ 
 $ git clone git@github.com:msgpack/msgpack-java.git
 $ cd msgpack-java
 $ mvn package
-```
  
 Then you'll get the msgpack jar file in msgpack-java/target directory.
  
-## Make a messagepackable class
- 
+## How to use 
 
-The annotation ```@Message``` enables you to serialize "public" fields in objects of your own classes like this.
+### Make a message-packable class
+ 
+```@Message``` enables you to serialize "public" fields in objects of your own classes like this.
+
  
 ```
 import org.msgpack.MessagePack;
@@ -73,7 +78,7 @@ public class Main1 {
 }
 ```
  
-If you want to serialize multiple objects sequentially, you can use Packer and Unpacker objects. This is because ```MessagePack.write(Object)``` and ```read(byte[])``` method invocations create Packer and Unpacker objects every times. To use Packer and Unpacker objects, call ```createPacker(OutputStream)``` and ```createUnpacker(InputStream)```. 
+If you want to serialize multiple objects sequentially, you can use Packer and Unpacker objects. This is because MessagePack.write(Object) and read(byte\[\]) method invocations create Packer and Unpacker objects every times. To use Packer and Unpacker objects, call createPacker(OutputStream) and createUnpacker(InputStream). 
  
 ```
 import java.io.ByteArrayInputStream;
@@ -125,9 +130,9 @@ public class Main2 {
 }
 ```
  
-## Various types of values serialization/deserialization
+### Various types of values serialization/deserialization
  
-Packer/Unpacker allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, String objects, byte[] objects, ByteBuffer objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
+Packer/Unpacker allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, String objects, byte\[\] objects, ByteBuffer objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
  
 ```
 import java.io.ByteArrayInputStream;
@@ -201,11 +206,11 @@ public class Main3 {
 }
 ```
  
-The methods ```Packer#write()``` allow serializing various types of data. 
+```Packer#write()``` methods allow serializing various types of data. 
  
-Unpacker provides deserialization methods for deserializing binary to primitive values.  For example, if you want to deserialize binary to value of ```boolean``` (or ```int```) type, you can use ```readBoolean``` (or ```readInt```) method in Unpacker. 
+Unpacker provides deserialization methods for deserializing binary to primitive values.  For example, if you want to deserialize binary to value of boolean (or int) type, you can use readBoolean (or readInt) method in Unpacker. 
  
-Unpacker also provides read methods for reference values. Its methods allow deserializing binary to values of references which types you specified as parameters.  For example, if you want to deserialize binary to ```String``` (or ```byte[]```) object, you have to describe a call of ```read(String.class)``` (or ```read(byte[].class)```) method. 
+Unpacker also provides read methods for reference values. Its methods allow deserializing binary to values of references which types you specified as parameters.  For example, if you want to deserialize binary to String (or byte\[\]) object, you have to describe a call of ```read(String.class)``` (or ```read(byte\[\].class)```) method. 
  
 ## List, Map objects serialization/deserialization
  
@@ -275,7 +280,7 @@ public class Main4 {
 }
 ```
  
-## Without annotations
+### Serialization without annotations
  
 If you cannot append ```@Message``` to classes representing objects that you want to serialize, register method enables you to serialize the objects of the classes. 
  
@@ -286,7 +291,7 @@ msgpack.register(MyMessage2.class);
  
 For example, if MyMessage2 class is included in external library, you cannot easily modify the class declaration and append ```@Message``` to it.  register method allows to generate a pair of serializer and deserializer for MyMessage2 class automatically.  You can serialize objects of MyMessage2 class after executing the method. 
  
-## Optional fields
+### Optional fields
  
 You can add new fields maintaining the compatibility. Use the @Optional in the new fields.
  
@@ -304,7 +309,7 @@ public static class MyMessage {
  
 If you try to deserialize the old version data, optional fields will be ignored. 
  
-## Dynamic typing
+### Dynamic typing
  
 As Java is a static typing language, MessagePack has achieved dynamic typing with Value. Value has methods that checks its own type (```isIntegerType()```, ```isArrayType()```, etc ...) and also converts to its own type (```asStringValue()```, ```convert(Template)```). 
  
@@ -338,3 +343,11 @@ public class Main5 {
     }
 }
 ```
+
+## More docs
+ 
+### API Reference
+ 
+* Under construction. 
+ * [old javadoc(0.6.1)](http://msgpack.org/javadoc/current/) is only available now.
+ 
