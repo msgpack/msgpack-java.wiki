@@ -131,7 +131,7 @@ public class Main2 {
  
 ### Various types of values serialization/deserialization
  
-The classes ```Packer```/Unpacker``` allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, ```String``` objects, ```byte[]``` objects, ```ByteBuffer``` objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
+The classes ```Packer```/```Unpacker``` allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, ```String``` objects, ```byte[]``` objects, ```ByteBuffer``` objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
  
 ```
 import java.io.ByteArrayInputStream;
@@ -205,13 +205,11 @@ public class Main3 {
 }
 ```
  
-```Packer#write()``` methods allow serializing various types of data. 
+The methods ```Packer#write()``` allow serializing various types of data. 
  
-```Unpacker``` provides deserialization methods for deserializing binary to primitive values.  For example, if you want to deserialize binary to value of ```boolean``` (or ```int```) type, you can use ```readBoolean``` (or ```readInt```) method in ```Unpacker```. 
+The class ```Unpacker``` provides deserialization methods for deserializing binary to primitive values.  For example, if you want to deserialize binary to value of ```boolean``` (or ```int```) type, you can use ```readBoolean``` (or ```readInt```) method in ```Unpacker```.  ```Unpacker``` also provides read methods for reference values. Its methods allow deserializing binary to values of references which types you specified as parameters.  For example, if you want to deserialize binary to ```String``` (or ```byte[]```) object, you have to describe a call of ```read(String.class)``` (or ```read(byte[].class)```) method. 
  
-```Unpacker``` also provides read methods for reference values. Its methods allow deserializing binary to values of references which types you specified as parameters.  For example, if you want to deserialize binary to ```String``` (or ```byte[]```) object, you have to describe a call of ```read(String.class)``` (or ```read(byte\[\].class)```) method. 
- 
-## ```List```, ```Map``` objects serialization/deserialization
+## List, Map objects serialization/deserialization
  
 To serialize generic container objects like List and ```Map``` objects, you can use ```Template```.  ```Template``` objects are pairs of serializer and deserializer.  For example, to serialize a ```List``` object that has ```Integer``` objects as elements, you create the Template object by the following way. 
  
