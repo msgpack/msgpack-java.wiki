@@ -21,7 +21,7 @@ You can install msgpack-java in two way - downloading with maven or building jar
  
 MessagePack for Java is released on Maven central repository. You can configure your pom.xml as follows to use it:
  
-```
+```xml
 <dependencies>
   ...
   <dependency>
@@ -51,7 +51,7 @@ Then you'll get the msgpack jar file in msgpack-java/target directory.
  
 The annotation ```@Message``` enables you to serialize "public" fields in objects of your own classes like this.
 
-```
+```java
 import org.msgpack.MessagePack;
 import org.msgpack.annotation.Message;
  
@@ -79,7 +79,7 @@ public class Main1 {
  
 If you want to serialize multiple objects sequentially, you can use ```Packer``` and ```Unpacker``` objects. This is because ```MessagePack.write(Object)``` and ```read(byte[])``` method invocations create ```Packer``` and ```Unpacker``` objects every times. To use ```Packer``` and ```Unpacker``` objects, call ```createPacker(OutputStream)``` and ```createUnpacker(InputStream)```. 
  
-```
+```java
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
  
@@ -133,7 +133,7 @@ public class Main2 {
  
 The classes ```Packer```/```Unpacker``` allows serializing/deserializing values of various types as follows. They enable serializing/deserializing values of various types like values of primitive types, values of primitive wrapper classes, ```String``` objects, ```byte[]``` objects, ```ByteBuffer``` objects and so on. As mentioned above, they also enable serializing/deserizing objects of your own classes annotated by ```@Message```.
  
-```
+```java
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.math.BigInteger;
@@ -213,13 +213,13 @@ The class ```Unpacker``` provides deserialization methods for deserializing bina
  
 To serialize generic container objects like List and ```Map``` objects, you can use ```Template```.  ```Template``` objects are pairs of serializer and deserializer.  For example, to serialize a ```List``` object that has ```Integer``` objects as elements, you create the Template object by the following way. 
  
-```
+```java
 Template listTmpl = Templates.tList(Templates.TInteger);
 ```
  
 The classes ```tList```, ```TInteger``` are static method and field in ```Templates```. A simple example of ```List``` and ```Map``` objects is shown in the following. 
  
-```
+```java
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.util.*;
@@ -292,7 +292,7 @@ For example, if MyMessage2 class is included in external library, you cannot eas
  
 You can add new fields maintaining the compatibility. Use the ```@Optional``` in the new fields.
  
-```
+```java
 @Message
 public static class MyMessage {
     public String name;
@@ -310,7 +310,7 @@ If you try to deserialize the old version data, optional fields will be ignored.
  
 As Java is a static typing language, MessagePack has achieved dynamic typing with ```Value```. ```Value``` has methods that checks its own type (```isIntegerType()```, ```isArrayType()```, etc ...) and also converts to its own type (```asStringValue()```, ```convert(Template)```). 
  
-```
+```java
 import java.util.*;
  
 import org.msgpack.MessagePack;
