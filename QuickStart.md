@@ -33,7 +33,7 @@ MessagePack for Java is released on Maven central repository. You can configure 
 </dependencies>
 ```
  
-Replace $\{msgpack.version\} with the current version of MessagePack for Java, which you can find on [the maven central repository](http://repo1.maven.org/maven2/org/msgpack/msgpack/|http://repo1.maven.org/maven2/org/msgpack/msgpack/).
+Replace $\{msgpack.version\} with the current version of MessagePack for Java, which you can find on [the maven central repository](http://repo1.maven.org/maven2/org/msgpack/msgpack/).
  
 ### Install from git repository
  
