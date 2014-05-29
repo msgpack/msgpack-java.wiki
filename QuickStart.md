@@ -1,6 +1,6 @@
 # QuickStart
 
-* Intall
+* Install
  * Install from Maven2 repository
  * Install from git repository
 * How to use
