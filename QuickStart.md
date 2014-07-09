@@ -43,7 +43,7 @@ You can get latest source code using git.
     $ cd msgpack-java
     $ mvn package
 
-Then you'll get the msgpack jar file in msgpack-java/target directory.
+Then you'll get the msgpack jar file in msgpack-java/target directory. You also need https://code.google.com/p/json-simple/ and https://github.com/jboss-javassist/javassist for this to be usable. Otherwise you will receive a NoClassDefFoundError.
  
 ## How to use 
 
