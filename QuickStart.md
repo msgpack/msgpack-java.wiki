@@ -1,4 +1,4 @@
-# QuickStart!
+# QuickStart
 
 * Install
  * Install from Maven2 repository
