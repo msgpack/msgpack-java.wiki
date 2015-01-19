@@ -346,5 +346,6 @@ public class Main5 {
 ### API Reference
  
 * Under construction. 
- * [old javadoc(0.6.1)](http://msgpack.org/javadoc/current/) is only available now.
+ * [0.6.x](http://javadoc-badge.appspot.com/org.msgpack/msgpack)
+ * [0.7.x](http://javadoc-badge.appspot.com/org.msgpack/msgpack-core)
  
