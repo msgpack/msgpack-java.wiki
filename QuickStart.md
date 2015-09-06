@@ -170,7 +170,7 @@ public class Main3 {
         packer.write(new byte[] { 0x30, 0x31, 0x32 }); // byte array
  
         // Serialize various types of other reference values
-        packer.write("MesagePack"); // String object
+        packer.write("MessagePack"); // String object
         packer.write(ByteBuffer.wrap(new byte[] { 0x30, 0x31, 0x32 })); // ByteBuffer object
         packer.write(BigInteger.ONE); // BigInteger object
  
