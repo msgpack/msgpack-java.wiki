@@ -1,4 +1,5 @@
-# QuickStart
+# QuickStart for msgpack java 0.6.x (obsolete)
+ - **For the latest version, look at https://github.com/msgpack/msgpack-java**
 
 * Install
  * Install from Maven2 repository
