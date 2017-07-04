@@ -348,5 +348,5 @@ public class Main5 {
  
 * Under construction. 
  * [0.6.x](http://javadoc-badge.appspot.com/org.msgpack/msgpack)
- * [0.7.x](http://javadoc-badge.appspot.com/org.msgpack/msgpack-core)
+ * [latest](http://javadoc-badge.appspot.com/org.msgpack/msgpack-core?javadocio=true)
  
